@@ -985,13 +985,13 @@ function renderFamilies(){
   fams.sort((a,b)=>a.name.localeCompare(b.name));
   document.getElementById('famMeta').innerHTML=`<span><b>${fams.length}</b> groups</span>`+(umCount()?`<span><b>${umCount()}</b> unmapped</span>`:'');
   const umTile=(!q&&umCount())?`<div class="famcard" onclick="openUnmapped()" style="border:1.5px dashed #b9bcc2;background:var(--chip)"><div class="avatar" style="background:#8e8e93;font-size:16px">?</div><div style="flex:1;min-width:0"><div class="fn">No Group Mapped</div><div class="fs">nominees / prospects — tap to convert</div></div><div class="memberpill" style="background:#8e8e93">${umCount()}</div></div>`:'';
-  document.getElementById('famGrid').innerHTML=umTile+fams.slice(0,400).map(f=>{
+  document.getElementById('famGrid').innerHTML=umTile+fams.map(f=>{
     const area=(f.members.find(m=>m.resi_pin)||{}).resi_pin||'';
     return `<div class="famcard" onclick="openFamily('${f.code}')">
       <div class="avatar" style="background:${avatarColor(f.code)};font-size:${avFont(f.code,15)}px;letter-spacing:0">${esc(f.code)}</div>
       <div style="flex:1;min-width:0"><div class="fn">${esc(f.name)}</div><div class="fs">${area?'Pin '+esc(area):'&nbsp;'}</div></div>
       <div class="memberpill">${f.members.length}</div></div>`;
-  }).join('')+(fams.length>400?`<div class="empty" style="grid-column:1/-1">Showing first 400. Search to narrow.</div>`:'');
+  }).join('');
 }
 function openFamily(code){
   const members=sortName(famOf(code));if(!members.length)return;
